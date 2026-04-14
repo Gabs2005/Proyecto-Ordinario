@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad Metropolitana del Valle</title>
+    <link rel="icon" type="imagen/png" href="icono.png">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: sans-serif;
+        }
+
+        .main-wrapper {
+            display: flex;
+            min-height: 100vh;
+            flex-wrap: wrap;
+        }
+
+        .izquierda {
+            flex: 1;
+            background-color:#f0f7f7;
+            padding: 30px;
+            color: #163A63;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+            min-width: 320px;
+        }
+
+        /* Estilo para tu imagen principal */
+        .izquierda img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;;
+            margin-top: 20px;
+        }
+
+        /* LADO DERECHO (Blanco - Formulario) */
+        .derecha {
+            flex: 1;
+            background-color: #163A63;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            min-width: 320px;
+        }
+
+        h1 {
+            color: #fafdfd;
+            margin-bottom: 20px;
+        }
+
+        form {
+            width: 100%;
+            max-width: 350px;
+            background-color: #ebeff0;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #163A63;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 15px; /* Tu estilo original */
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background-color: #C49A4A;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .mensaje {
+            text-align: center;
+            color: #C49A4A;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+
+        <div class="izquierda">
+            <img src="Logo.png" style="width: 120px;" alt="Logo">
+            <h2>Universidad Digital</h2>
+            <p>Formamos profesionales digitales con una educación innovadora y flexible, donde la excelencia académica impulsa tu talento y te prepara para liderar el futuro.</p>
+            <img src="fotoprincipal.png" alt="Plato principal">
+        </div>
+
+        <div class="derecha">
+            <h1>Formulario de Registro</h1>
+
+            <form id="Formulariordinario">
+                <label>Nombres</label>
+                <input type="text" id="nombres" required>
+
+                <label>Apellidos</label>
+                <input type="text" id="apellidos" required>
+
+                <label>Teléfono</label>
+                <input type="text" id="telefono" required>
+
+                <label>Correo</label>
+                <input type="text" id="correo" required>
+
+                <label for="carrera">Carrera</label>
+                <select id="carrera" name="carrera" required>
+                    <option value="">-- Selecciona una opción --</option>
+                    <option value="Diseño Gráfico">Diseño Gráfico</option>
+                    <option value="Arquitectura">Arquirectura</option>
+                    <option value="Educación">Educación</option>
+                    <option value="Derecho">Derecho</option>
+                    <option value="Veterinaria">Veterinaria</option>
+                    <option value="Psicología">Psicología</option>
+                    <option value="Pedagogía">Pedagogía</option>
+                    <option value="Gastronomía">Gastronomía</option>
+                </select>
+
+                <button type="submit">Enviar</button>
+            </form>
+            <p class="mensaje" id="mensaje"></p>
+        </div>
+
+    </div>
+
+    <script>
+        const url = "https://script.google.com/macros/s/AKfycbz9no6aYxOaEngBd7TuSX5xk6NeJEEoOIFYJQXfuWHefFhHNJ7p4KJI0ntpV7rGbdy9lw/exec";
+
+        document.getElementById("Formulariordinario").addEventListener("submit", function(e){
+            e.preventDefault();
+            
+            // Mantenemos tus mapeos de datos originales
+            const datos = {
+                nombres: document.getElementById("nombres").value,
+                apellidos: document.getElementById("apellidos").value,
+                telefono: document.getElementById("telefono").value,
+                correo: document.getElementById("correo").value,
+                carrera: document.getElementById("carrera").value,
+            };
+            
+            fetch(url, {
+                method: "POST",
+                mode: "no-cors", // Para evitar errores de seguridad de Google
+                body: JSON.stringify(datos)
+            })
+            .then(() => {
+                document.getElementById("mensaje").innerHTML = "Datos guardados correctamente";
+                document.getElementById("Formulariordinario").reset();
+            })
+            .catch(error => {
+                document.getElementById("mensaje").innerHTML = "Error al guardar";
+                console.error(error);
+            });
+        });
+    </script>
+</body>
+</html>
